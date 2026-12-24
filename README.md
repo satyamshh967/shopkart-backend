@@ -1,6 +1,6 @@
 # shopkart-backend 🛒
 
-> **Production-grade E-Commerce Backend Service & RESTful API.**
+> **Customer accounts API for ShopKart: register, log in, profile and password change.**
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-Backend-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
@@ -11,28 +11,36 @@
 
 ## 📖 Overview
 
-`shopkart-backend` is a robust e-commerce RESTful API handling product catalogs, shopping carts, order checkouts, and customer authentication. Built with clean separation of concerns across controllers, middleware, models, and routes.
+`shopkart-backend` is a small REST API for customer accounts, built with Express and MongoDB. It was the first step of the ShopKart project and covers authentication only. It has no products, cart or orders.
+
+Work continued in **[mern-starter](https://github.com/satyamshh967/mern-starter)**, which has the full store: products, cart, wishlist, orders and payments.
 
 ---
 
 ## ✨ Features
 
-- **Authentication & Security:** Secure user registration, login, password hashing with `bcrypt`, and stateless `JWT` session tokens.
-- **Product Management:** Full CRUD operations for product inventory, categorized search, filtering, and stock availability checks.
-- **Shopping Cart & Orders:** Persistent user cart management, quantity adjustments, price calculations, and checkout pipelines.
-- **Robust Middleware:** Centralized error handling, input validation, and protected route guards.
+| Method | Endpoint | Purpose | Login needed |
+|---|---|---|---|
+| `POST` | `/customers/register` | Create an account | No |
+| `POST` | `/customers/login` | Log in | No |
+| `GET` | `/customers/me` | Get your profile | Yes |
+| `POST` | `/customers/logout` | Log out | Yes |
+| `PATCH` | `/customers/change-password` | Change your password | Yes |
+
+- Passwords are hashed with `bcrypt`.
+- Sessions use a `JWT` in an HttpOnly cookie, valid for 7 days.
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-├── controllers/    # Business logic for auth, products, and orders
-├── middlewares/    # Authentication guards and error handlers
-├── models/         # Database schemas and data validation
-├── routes/         # REST API endpoints routing
-├── utils/          # Helper utilities and token generators
-├── server.js       # Application entry point & database connection
+├── controllers/    # Customer account logic
+├── middlewares/    # Login check for protected routes
+├── models/         # Customer schema
+├── routes/         # /customers routes
+├── utils/          # JWT creation
+├── server.js       # Entry point and database connection
 └── package.json
 ```
 
@@ -53,11 +61,11 @@ cd shopkart-backend
 # Install dependencies
 npm install
 
-# Configure environment variables
+# Configure environment variables, then set MONGO_URI and JWT_SECRET in .env
 cp .env.example .env
 
-# Run development server
-npm run dev
+# Start the server on http://localhost:5000
+node server.js
 ```
 
 ---
